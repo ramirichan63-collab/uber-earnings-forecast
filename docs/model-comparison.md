@@ -17,12 +17,12 @@ README.
 
 | Baseline | Forecast | Walk-forward MAE |
 | --- | --- | --- |
-| Linear trend (`numpy.polyfit`) | CA$562.05 | CA$315.25 |
+| Linear trend (`numpy.polyfit`) | CA$517.96 | CA$254.36 |
 | Mean of the last 3 full weeks | CA$395.06 | — |
 
 The trend line extrapolates the recent slope; the 3-week average just
 repeats the recent level. They use no trips, no hours, no learning. Any
-trained model that can't beat CA$315.25/week isn't worth having.
+trained model that can't beat CA$254.36/week isn't worth having.
 
 ## 2. Plain LinearRegression vs Ridge — why Ridge
 
@@ -30,8 +30,8 @@ Same 5 features (see §6). The only difference is regularization.
 
 | Model (first 25 weeks, 22 samples) | Walk-forward MAE |
 | --- | --- |
-| Plain LinearRegression | CA$725.68 |
-| Ridge, alpha = 10, standardized features | CA$260.60 |
+| Plain LinearRegression | CA$422.91 |
+| Ridge, alpha = 10, standardized features | CA$231.27 |
 
 Trip hours and work hours are nearly the same thing (work = trip +
 search), so plain least squares sees two almost-identical columns,
@@ -45,13 +45,13 @@ can read what it learned.
 
 | Training data | Ridge forecast | Ridge walk-forward MAE |
 | --- | --- | --- |
-| First 25 weeks only | CA$456.31 | CA$260.60 |
-| All 126 weeks | CA$506.23 | CA$328.99 |
+| First 25 weeks only | CA$430.53 | CA$231.27 |
+| All 126 weeks | CA$487.10 | CA$250.53 |
 
-Adding 100 weeks made the error *worse* by about CA$68/week. That
+Adding 100 weeks made the error *worse* by about CA$19/week. That
 makes sense once you see how the weeks were made: each extra week is a
 rescaled copy of one of the first 25 (same shape, amounts multiplied
-by a factor 0.7–1.6). They add variance but no new information — no new
+by a factor 0.7–1.6), with weekly totals capped at CA$1,200. They add variance but no new information — no new
 driving patterns, no new seasons. The model now has to fit a wider
 spread of the same 25 patterns, so its average miss grows.
 
@@ -68,10 +68,10 @@ checks, so the two errors are directly comparable.
 
 | Model (126 weeks) | Forecast | Training MAE | Walk-forward MAE |
 | --- | --- | --- | --- |
-| **MLP (16,) ReLU, target standardized** | **CA$535.07** | **CA$209.25** | **CA$247.24** |
-| Ridge, alpha = 10 | CA$506.23 | CA$311.25 | CA$328.99 |
+| **MLP (16,) ReLU, target standardized** | **CA$539.32** | **CA$168.66** | **CA$207.51** |
+| Ridge, alpha = 10 | CA$487.10 | CA$233.90 | CA$250.53 |
 
-The MLP wins by about CA$82/week. A neural net can learn non-linear
+The MLP wins by about CA$43/week. A neural net can learn non-linear
 combinations of the features (say, "many trips *and* long hours" means
 something different from the sum of the two), while Ridge can only add
 the features up with fixed weights. On this data that flexibility pays
@@ -79,7 +79,7 @@ off.
 
 But the win is fragile. The MLP only works with the target
 standardized — without target scaling the same network collapses
-(forecast around CA$59, MAE around CA$401). Early stopping is off on
+(forecast around CA$72, MAE around CA$354). Early stopping is off on
 purpose: the earliest walk-forward folds have only 3–10 samples, too
 few for a validation split. Regularization comes from the small hidden
 layer and alpha=1.0 instead, with `max_iter=2000` and a fixed
@@ -90,7 +90,7 @@ demo data, and its result swings a lot with setup. Ridge is boring and
 stable — the reliable reference. The comparison is the point, not the
 winner.
 
-## 5. Weather as a feature — it didn't help
+## 5. Weather as a feature — mixed
 
 Hypothesis: rain, cold and snow change how much people ride, so weekly
 weather should help predict weekly earnings. Weather is real: daily
@@ -103,20 +103,21 @@ weather yet — that is stated in the data file, not hidden.
 
 | Model | Without weather | With weather | Change |
 | --- | --- | --- | --- |
-| Ridge | MAE CA$328.99, forecast CA$506.23 | MAE **CA$337.37**, forecast CA$358.97 | **CA$8.38 worse** |
-| MLP | MAE CA$247.24, forecast CA$535.07 | MAE **CA$254.92**, forecast CA$734.14 | **CA$7.68 worse** |
+| Ridge | MAE CA$250.53, forecast CA$487.10 | MAE CA$256.90, forecast CA$423.62 | **CA$6.37 worse** |
+| MLP | MAE CA$207.51, forecast CA$539.32 | MAE **CA$189.88**, forecast CA$770.99 | **CA$17.63 better** |
 
 For both models the *training* MAE improved with weather (Ridge
-CA$311.25 → CA$301.16; MLP CA$209.25 → CA$134.74) while the
-walk-forward MAE got worse. Classic overfitting: the model uses the 4
-new features to fit the training weeks better, but the fit doesn't
-generalize to unseen weeks. With only 122 samples, 4 extra features
-are 4 extra ways to memorize noise.
-
-The weather features stay in the project as a written-down negative
-result, and the headline forecasts stay the no-weather models. A
-negative result written down is worth more than a positive result
-nobody checked.
+CA$233.90 → CA$226.79; MLP CA$168.66 → CA$92.56). For Ridge the
+walk-forward MAE still got worse — classic overfitting: the model
+uses the 4 new features to fit the training weeks better, but the
+fit doesn't generalize to unseen weeks. For the MLP the walk-forward
+MAE got better too (CA$207.51 → CA$189.88), so the weather signal
+is real for the MLP, not just memorization. But the two weather
+models disagree wildly on next week — Ridge CA$423.62 against MLP
+CA$770.99, a gap of over CA$340 — while the no-weather forecasts
+sit close together (CA$487.10 and CA$539.32). So the headline
+forecasts stay the no-weather models, and the weather result stays
+in the project as a lead to check with more real weeks.
 
 ## 6. The features — what the models actually see
 
@@ -142,7 +143,7 @@ don't contain it) and real future weeks instead of synthetic copies.
 | Method | Result (measured on demo statements) |
 | --- | --- |
 | PDF text layer (parsing) | 121 of 128 files within CA$0.02 of the printed total, the other 7 off by CA$0.02–0.03 (demo-rebuild rounding) |
-| Tesseract OCR (render page → image → read) | Period matched 3/3 statements, "Your earnings" total exact 3/3, trip amounts matched 240/254 (94.5%), 0 amounts invented, mean confidence 89.8–92.5, 44–86 s per statement |
+| Tesseract OCR (render page → image → read) | Period matched 3/3 statements, "Your earnings" total exact 3/3, trip amounts matched 329/330 (99.7%), 0 amounts invented, mean confidence 90.6–92.2, 62–79 s per statement |
 
 OCR is slower and noisier, so it runs on demand over 3 sample
 statements as a cross-check, while the text layer does the real work.
@@ -164,39 +165,43 @@ the exact sums of the sampled days. No PDFs, no rescaling, seed
 
 | Model | No bootstrap | +100 bootstrap weeks | +1,000 bootstrap weeks |
 | --- | --- | --- | --- |
-| Ridge walk-forward MAE | CA$328.99 | CA$288.74 | **CA$223.18** |
-| Ridge forecast | CA$506.23 | CA$452.54 | CA$476.65 |
-| MLP walk-forward MAE | CA$247.24 | CA$257.17 | **CA$225.50** |
-| MLP forecast | CA$535.07 | CA$505.64 | CA$488.54 |
+| Ridge walk-forward MAE | CA$250.53 | CA$241.14 | **CA$212.21** |
+| Ridge forecast | CA$487.10 | CA$482.14 | CA$481.64 |
+| MLP walk-forward MAE | CA$207.51 | CA$227.31 | CA$213.01 |
+| MLP forecast | CA$539.32 | CA$528.10 | CA$490.20 |
 
-Two things matter. First, the stages disagree: with 100 weeks Ridge
-improved and the MLP got worse, so the experiment was scaled to 1,000,
-where Ridge improves a lot more (CA$223.18) and the MLP improves too
-(CA$225.50), just behind Ridge. Second, most of the improvement is the data getting easier,
-not the model getting smarter: bootstrap weeks are sums of ~4 randomly
-drawn days, so their earnings spread (SD about CA$255) is far smaller
-than real weeks'. Split the errors apart and the picture is clear —
-on the bootstrap weeks alone Ridge scores about CA$211, barely better
-than predicting the average week. The bootstrap run is a useful scale
-test of the pipeline (1,125 weeks end to end), not proof of accuracy
-on real unseen weeks.
+Two things matter. First, the models disagree: with 100 weeks Ridge
+improved (CA$241.14) and the MLP got worse (CA$227.31), so the
+experiment was scaled to 1,000, where Ridge improves a lot more
+(CA$212.21) and the MLP comes back to about its no-bootstrap level
+(CA$213.01) — still slightly worse than the CA$207.51 it scores
+without them. Second, most of the improvement is the data getting
+easier, not the model getting smarter: bootstrap weeks are sums of
+~4 randomly drawn days, so their earnings spread (SD about CA$255)
+is far smaller than real weeks'. Split the errors apart and the
+picture is clear — on the bootstrap weeks alone Ridge scores about
+CA$208, barely better than predicting the average week. The
+bootstrap run is a useful scale test of the pipeline (1,125 weeks
+end to end), not proof of accuracy on real unseen weeks.
 
 ## 9. Final scoreboard
 
 | Comparison | Winner | Walk-forward MAE |
 | --- | --- | --- |
-| Trend baseline | — | CA$315.25 |
-| LinearRegression | loses to Ridge | CA$725.68 (25 wks) |
-| Ridge (25 wks) | beats LinearRegression | CA$260.60 |
-| Ridge (126 wks) | loses to its 25-week self | CA$328.99 |
-| **MLP (126 wks)** | **best trained model** | **CA$247.24** |
-| Ridge + weather | loses to Ridge alone | CA$337.37 |
-| MLP + weather | loses to MLP alone | CA$254.92 |
-| Ridge + 1,000 bootstrap wks | beats Ridge alone | CA$223.18 |
-| MLP + 100 bootstrap wks | loses to MLP alone | CA$257.17 |
+| Trend baseline | — | CA$254.36 |
+| LinearRegression | loses to Ridge | CA$422.91 (25 wks) |
+| Ridge (25 wks) | beats LinearRegression | CA$231.27 |
+| Ridge (126 wks) | loses to its 25-week self | CA$250.53 |
+| **MLP (126 wks)** | **best no-weather model** | **CA$207.51** |
+| Ridge + weather | loses to Ridge alone | CA$256.90 |
+| MLP + weather | beats MLP alone | CA$189.88 |
+| Ridge + 1,000 bootstrap wks | beats Ridge alone | CA$212.21 |
+| MLP + 1,000 bootstrap wks | loses to MLP alone | CA$213.01 |
 
-**Bottom line:** the best model is the small MLP without weather
-(CA$247.24/week), Ridge is the stable reference (CA$328.99/week), and
-all of this is measured on synthetic demo data with 122 samples. The
-next real improvement won't come from a new architecture — it'll come
-from more real weeks.
+**Bottom line:** the best walk-forward error is the MLP with weather
+(CA$189.88/week), but its next-week forecast (CA$770.99) is far above
+the recent level, so the headline forecast stays the small MLP without
+weather (CA$207.51/week) and Ridge is the stable reference
+(CA$250.53/week). All of this is measured on synthetic demo data with
+122 samples. The next real improvement won't come from a new
+architecture — it'll come from more real weeks.

@@ -267,7 +267,7 @@ if fc is not None:
 fig.update_layout(showlegend=True, xaxis_title="Week starting",
                   yaxis_title="Earnings (CA$)",
                   legend=dict(orientation="h", y=-0.18, x=0.5, xanchor="center"),
-                  xaxis=dict(dtick="M1", tickformat="%b %Y"),
+                  xaxis=dict(dtick="M3", tickformat="%b %Y"),
                   height=450)
 st.plotly_chart(fig, width="stretch")
 

@@ -13,8 +13,7 @@ forecasts the next one. Everything runs in English.
 The app ships with fake demo data only. Upload your own statements and
 they get parsed in your session, nothing is stored.
 
-> **Live demo:** deploy this repo on Streamlit Community Cloud (free,
-> see [Deploying](#deploying-free)) and put the link here.
+> **Live demo:** [uber-earnings-forecast.streamlit.app](https://uber-earnings-forecast.streamlit.app/)
 
 ## Screenshots
 

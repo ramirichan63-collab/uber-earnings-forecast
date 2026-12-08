@@ -8,7 +8,7 @@ file,scale_factor,earnings_cad
 "statement_Jul 13, 4_00 AM.pdf",0.8176,497.21
 "statement_Jul 20, 4_00 AM.pdf",0.7841,487.07
 "statement_Jul 27, 4_00 AM.pdf",1.1827,535.49
-"statement_Jul 6, 4_00 AM.pdf",1.5172,1734.13
+"statement_Jul 6, 4_00 AM.pdf",1.0499,1200.00
 "statement_Jun 1, 4_00 AM.pdf",1.321,
 "statement_Jun 15, 4_00 AM.pdf",1.3128,26.86
 "statement_Jun 22, 4_00 AM.pdf",1.3749,1000.21
@@ -30,7 +30,7 @@ file,scale_factor,earnings_cad
 "statement_Dec 14, 4_00 AM.pdf",1.3575,36.46
 "statement_Dec 21, 4_00 AM.pdf",0.7071,707.25
 "statement_Dec 28, 4_00 AM.pdf",0.7746,677.24
-"statement_Jan 4, 4_00 AM.pdf",1.3929,2415.47
+"statement_Jan 4, 4_00 AM.pdf",0.6920,1200.00
 "statement_Jan 11, 4_00 AM.pdf",0.7901,392.85
 "statement_Jan 18, 4_00 AM.pdf",1.1752,572.40
 "statement_Jan 25, 4_00 AM.pdf",1.2042,644.84
@@ -54,8 +54,8 @@ file,scale_factor,earnings_cad
 "statement_May 31, 4_00 AM.pdf",1.1492,358.44
 "statement_Jun 7, 4_00 AM.pdf",1.2157,32.65
 "statement_Jun 14, 4_00 AM.pdf",0.8799,880.08
-"statement_Jun 21, 4_00 AM.pdf",1.5874,1387.88
-"statement_Jun 28, 4_00 AM.pdf",1.5397,2670.04
+"statement_Jun 21, 4_00 AM.pdf",1.3725,1200.00
+"statement_Jun 28, 4_00 AM.pdf",0.6920,1200.00
 "statement_Jul 5, 4_00 AM.pdf",1.5619,776.59
 "statement_Jul 12, 4_00 AM.pdf",0.9367,456.24
 "statement_Jul 19, 4_00 AM.pdf",1.2307,659.03
@@ -72,15 +72,15 @@ file,scale_factor,earnings_cad
 "statement_Oct 4, 4_00 AM.pdf",1.1381,517.97
 "statement_Oct 11, 4_00 AM.pdf",1.5321,907.46
 "statement_Oct 18, 4_00 AM.pdf",0.7009,282.40
-"statement_Oct 25, 4_00 AM.pdf",1.3738,1538.53
+"statement_Oct 25, 4_00 AM.pdf",1.0715,1200.00
 "statement_Nov 1, 4_00 AM.pdf",1.4385,466.35
 "statement_Nov 8, 4_00 AM.pdf",0.8625,129.97
 "statement_Nov 15, 4_00 AM.pdf",1.1581,550.27
 "statement_Nov 22, 4_00 AM.pdf",1.4572,454.50
 "statement_Nov 29, 4_00 AM.pdf",0.9159,24.60
-"statement_Dec 6, 4_00 AM.pdf",1.5516,1551.93
+"statement_Dec 6, 4_00 AM.pdf",1.1997,1200.00
 "statement_Dec 13, 4_00 AM.pdf",0.8104,708.54
-"statement_Dec 20, 4_00 AM.pdf",1.3137,2278.13
+"statement_Dec 20, 4_00 AM.pdf",0.6920,1200.00
 "statement_Dec 27, 4_00 AM.pdf",0.7884,392.00
 "statement_Jan 3, 4_00 AM.pdf",1.5115,736.21
 "statement_Jan 10, 4_00 AM.pdf",1.5991,856.30
@@ -97,7 +97,7 @@ file,scale_factor,earnings_cad
 "statement_Mar 27, 4_00 AM.pdf",0.9049,411.84
 "statement_Apr 3, 4_00 AM.pdf",0.8876,525.73
 "statement_Apr 10, 4_00 AM.pdf",0.9438,380.27
-"statement_Apr 17, 4_00 AM.pdf",1.2177,1363.71
+"statement_Apr 17, 4_00 AM.pdf",1.0715,1200.00
 "statement_Apr 24, 4_00 AM.pdf",1.0669,345.88
 "statement_May 1, 4_00 AM.pdf",0.9207,138.74
 "statement_May 8, 4_00 AM.pdf",1.4208,675.09
@@ -105,7 +105,7 @@ file,scale_factor,earnings_cad
 "statement_May 22, 4_00 AM.pdf",0.8011,21.52
 "statement_May 29, 4_00 AM.pdf",1.0458,1046.02
 "statement_Jun 5, 4_00 AM.pdf",0.9798,856.65
-"statement_Jun 12, 4_00 AM.pdf",1.1105,1925.75
+"statement_Jun 12, 4_00 AM.pdf",0.6920,1200.00
 "statement_Jun 19, 4_00 AM.pdf",1.5484,769.88
 "statement_Jun 26, 4_00 AM.pdf",1.2855,626.13
 "statement_Jul 3, 4_00 AM.pdf",1.3956,747.33
@@ -122,7 +122,7 @@ file,scale_factor,earnings_cad
 "statement_Sep 18, 4_00 AM.pdf",1.0151,461.99
 "statement_Sep 25, 4_00 AM.pdf",1.5646,926.71
 "statement_Oct 2, 4_00 AM.pdf",0.7686,309.68
-"statement_Oct 9, 4_00 AM.pdf",1.2581,1408.96
+"statement_Oct 9, 4_00 AM.pdf",1.0715,1200.00
 "statement_Oct 16, 4_00 AM.pdf",1.445,468.45
 "statement_Oct 23, 4_00 AM.pdf",1.2586,189.66
 "statement_Oct 30, 4_00 AM.pdf",1.4493,688.63

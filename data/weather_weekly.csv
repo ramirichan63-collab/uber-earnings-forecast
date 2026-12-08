@@ -1,0 +1,129 @@
+week_start,temp_mean_c,precip_mm,snow_cm,rainy_days,weather_source
+2026-05-25,15.77,44.3,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-06-01,19.59,33.9,0.0,2,"real (Open-Meteo archive, Laval)"
+2026-06-08,22.13,46.8,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-06-15,18.07,64.5,0.0,5,"real (Open-Meteo archive, Laval)"
+2026-06-22,20.51,11.7,0.0,3,"real (Open-Meteo archive, Laval)"
+2026-06-29,25.46,5.9,0.0,2,"real (Open-Meteo archive, Laval)"
+2026-07-06,23.96,19.9,0.0,2,"real (Open-Meteo archive, Laval)"
+2026-07-13,22.43,16.2,0.0,3,"real (Open-Meteo archive, Laval)"
+2026-07-20,21.14,7.6,0.0,2,"real (Open-Meteo archive, Laval)"
+2026-07-27,22.56,40.9,0.0,6,"real (Open-Meteo archive, Laval)"
+2026-08-03,23.41,30.6,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-08-10,20.56,16.1,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-08-17,20.39,24.9,0.0,3,"real (Open-Meteo archive, Laval)"
+2026-08-24,19.41,19.4,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-08-31,19.26,21.7,0.0,2,"real (Open-Meteo archive, Laval)"
+2026-09-07,18.21,24.2,0.0,3,"real (Open-Meteo archive, Laval)"
+2026-09-14,15.16,0.6,0.0,0,"real (Open-Meteo archive, Laval)"
+2026-09-21,14.01,0.6,0.0,0,"real (Open-Meteo archive, Laval)"
+2026-09-28,14.1,23.6,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-10-05,10.46,13.1,0.0,3,"real (Open-Meteo archive, Laval)"
+2026-10-12,8.43,53.8,0.0,4,"real (Open-Meteo archive, Laval)"
+2026-10-19,8.23,0.0,0.0,0,"real (Open-Meteo archive, Laval)"
+2026-10-26,6.9,2.1,0.0,1,"real (Open-Meteo archive, Laval)"
+2026-11-02,11.63,8.6,0.0,3,"real (Open-Meteo archive, Laval)"
+2026-11-09,4.5,7.6,0.3,3,"real (Open-Meteo archive, Laval)"
+2026-11-16,7.33,0.0,0.0,0,"real (Open-Meteo archive, Laval)"
+2026-11-23,2.1,28.2,0.0,2,"real (Open-Meteo archive, Laval)"
+2026-11-30,2.55,13.4,0.0,1,"real (Open-Meteo archive, Laval)"
+2026-12-07,22.13,46.8,0.0,4,template week 2026-06-08 (synthetic week — not real future weather)
+2026-12-14,18.07,64.5,0.0,5,template week 2026-06-15 (synthetic week — not real future weather)
+2026-12-21,20.51,11.7,0.0,3,template week 2026-06-22 (synthetic week — not real future weather)
+2026-12-28,25.46,5.9,0.0,2,template week 2026-06-29 (synthetic week — not real future weather)
+2027-01-04,23.96,19.9,0.0,2,template week 2026-07-06 (synthetic week — not real future weather)
+2027-01-11,22.43,16.2,0.0,3,template week 2026-07-13 (synthetic week — not real future weather)
+2027-01-18,21.14,7.6,0.0,2,template week 2026-07-20 (synthetic week — not real future weather)
+2027-01-25,22.56,40.9,0.0,6,template week 2026-07-27 (synthetic week — not real future weather)
+2027-02-01,23.41,30.6,0.0,4,template week 2026-08-03 (synthetic week — not real future weather)
+2027-02-08,20.56,16.1,0.0,4,template week 2026-08-10 (synthetic week — not real future weather)
+2027-02-15,20.39,24.9,0.0,3,template week 2026-08-17 (synthetic week — not real future weather)
+2027-02-22,19.41,19.4,0.0,4,template week 2026-08-24 (synthetic week — not real future weather)
+2027-03-01,19.26,21.7,0.0,2,template week 2026-08-31 (synthetic week — not real future weather)
+2027-03-08,18.21,24.2,0.0,3,template week 2026-09-07 (synthetic week — not real future weather)
+2027-03-15,15.16,0.6,0.0,0,template week 2026-09-14 (synthetic week — not real future weather)
+2027-03-22,14.01,0.6,0.0,0,template week 2026-09-21 (synthetic week — not real future weather)
+2027-03-29,14.1,23.6,0.0,4,template week 2026-09-28 (synthetic week — not real future weather)
+2027-04-05,10.46,13.1,0.0,3,template week 2026-10-05 (synthetic week — not real future weather)
+2027-04-12,8.43,53.8,0.0,4,template week 2026-10-12 (synthetic week — not real future weather)
+2027-04-19,8.23,0.0,0.0,0,template week 2026-10-19 (synthetic week — not real future weather)
+2027-04-26,6.9,2.1,0.0,1,template week 2026-10-26 (synthetic week — not real future weather)
+2027-05-03,11.63,8.6,0.0,3,template week 2026-11-02 (synthetic week — not real future weather)
+2027-05-10,4.5,7.6,0.3,3,template week 2026-11-09 (synthetic week — not real future weather)
+2027-05-17,7.33,0.0,0.0,0,template week 2026-11-16 (synthetic week — not real future weather)
+2027-05-24,2.1,28.2,0.0,2,template week 2026-11-23 (synthetic week — not real future weather)
+2027-05-31,22.13,46.8,0.0,4,template week 2026-06-08 (synthetic week — not real future weather)
+2027-06-07,18.07,64.5,0.0,5,template week 2026-06-15 (synthetic week — not real future weather)
+2027-06-14,20.51,11.7,0.0,3,template week 2026-06-22 (synthetic week — not real future weather)
+2027-06-21,25.46,5.9,0.0,2,template week 2026-06-29 (synthetic week — not real future weather)
+2027-06-28,23.96,19.9,0.0,2,template week 2026-07-06 (synthetic week — not real future weather)
+2027-07-05,22.43,16.2,0.0,3,template week 2026-07-13 (synthetic week — not real future weather)
+2027-07-12,21.14,7.6,0.0,2,template week 2026-07-20 (synthetic week — not real future weather)
+2027-07-19,22.56,40.9,0.0,6,template week 2026-07-27 (synthetic week — not real future weather)
+2027-07-26,23.41,30.6,0.0,4,template week 2026-08-03 (synthetic week — not real future weather)
+2027-08-02,20.56,16.1,0.0,4,template week 2026-08-10 (synthetic week — not real future weather)
+2027-08-09,20.39,24.9,0.0,3,template week 2026-08-17 (synthetic week — not real future weather)
+2027-08-16,19.41,19.4,0.0,4,template week 2026-08-24 (synthetic week — not real future weather)
+2027-08-23,19.26,21.7,0.0,2,template week 2026-08-31 (synthetic week — not real future weather)
+2027-08-30,18.21,24.2,0.0,3,template week 2026-09-07 (synthetic week — not real future weather)
+2027-09-06,15.16,0.6,0.0,0,template week 2026-09-14 (synthetic week — not real future weather)
+2027-09-13,14.01,0.6,0.0,0,template week 2026-09-21 (synthetic week — not real future weather)
+2027-09-20,14.1,23.6,0.0,4,template week 2026-09-28 (synthetic week — not real future weather)
+2027-09-27,10.46,13.1,0.0,3,template week 2026-10-05 (synthetic week — not real future weather)
+2027-10-04,8.43,53.8,0.0,4,template week 2026-10-12 (synthetic week — not real future weather)
+2027-10-11,8.23,0.0,0.0,0,template week 2026-10-19 (synthetic week — not real future weather)
+2027-10-18,6.9,2.1,0.0,1,template week 2026-10-26 (synthetic week — not real future weather)
+2027-10-25,11.63,8.6,0.0,3,template week 2026-11-02 (synthetic week — not real future weather)
+2027-11-01,4.5,7.6,0.3,3,template week 2026-11-09 (synthetic week — not real future weather)
+2027-11-08,7.33,0.0,0.0,0,template week 2026-11-16 (synthetic week — not real future weather)
+2027-11-15,2.1,28.2,0.0,2,template week 2026-11-23 (synthetic week — not real future weather)
+2027-11-22,22.13,46.8,0.0,4,template week 2026-06-08 (synthetic week — not real future weather)
+2027-11-29,18.07,64.5,0.0,5,template week 2026-06-15 (synthetic week — not real future weather)
+2027-12-06,20.51,11.7,0.0,3,template week 2026-06-22 (synthetic week — not real future weather)
+2027-12-13,25.46,5.9,0.0,2,template week 2026-06-29 (synthetic week — not real future weather)
+2027-12-20,23.96,19.9,0.0,2,template week 2026-07-06 (synthetic week — not real future weather)
+2027-12-27,22.43,16.2,0.0,3,template week 2026-07-13 (synthetic week — not real future weather)
+2028-01-03,21.14,7.6,0.0,2,template week 2026-07-20 (synthetic week — not real future weather)
+2028-01-10,22.56,40.9,0.0,6,template week 2026-07-27 (synthetic week — not real future weather)
+2028-01-17,23.41,30.6,0.0,4,template week 2026-08-03 (synthetic week — not real future weather)
+2028-01-24,20.56,16.1,0.0,4,template week 2026-08-10 (synthetic week — not real future weather)
+2028-01-31,20.39,24.9,0.0,3,template week 2026-08-17 (synthetic week — not real future weather)
+2028-02-07,19.41,19.4,0.0,4,template week 2026-08-24 (synthetic week — not real future weather)
+2028-02-14,19.26,21.7,0.0,2,template week 2026-08-31 (synthetic week — not real future weather)
+2028-02-21,18.21,24.2,0.0,3,template week 2026-09-07 (synthetic week — not real future weather)
+2028-02-28,15.16,0.6,0.0,0,template week 2026-09-14 (synthetic week — not real future weather)
+2028-03-06,14.01,0.6,0.0,0,template week 2026-09-21 (synthetic week — not real future weather)
+2028-03-13,14.1,23.6,0.0,4,template week 2026-09-28 (synthetic week — not real future weather)
+2028-03-20,10.46,13.1,0.0,3,template week 2026-10-05 (synthetic week — not real future weather)
+2028-03-27,8.43,53.8,0.0,4,template week 2026-10-12 (synthetic week — not real future weather)
+2028-04-03,8.23,0.0,0.0,0,template week 2026-10-19 (synthetic week — not real future weather)
+2028-04-10,6.9,2.1,0.0,1,template week 2026-10-26 (synthetic week — not real future weather)
+2028-04-17,11.63,8.6,0.0,3,template week 2026-11-02 (synthetic week — not real future weather)
+2028-04-24,4.5,7.6,0.3,3,template week 2026-11-09 (synthetic week — not real future weather)
+2028-05-01,7.33,0.0,0.0,0,template week 2026-11-16 (synthetic week — not real future weather)
+2028-05-08,2.1,28.2,0.0,2,template week 2026-11-23 (synthetic week — not real future weather)
+2028-05-15,22.13,46.8,0.0,4,template week 2026-06-08 (synthetic week — not real future weather)
+2028-05-22,18.07,64.5,0.0,5,template week 2026-06-15 (synthetic week — not real future weather)
+2028-05-29,20.51,11.7,0.0,3,template week 2026-06-22 (synthetic week — not real future weather)
+2028-06-05,25.46,5.9,0.0,2,template week 2026-06-29 (synthetic week — not real future weather)
+2028-06-12,23.96,19.9,0.0,2,template week 2026-07-06 (synthetic week — not real future weather)
+2028-06-19,22.43,16.2,0.0,3,template week 2026-07-13 (synthetic week — not real future weather)
+2028-06-26,21.14,7.6,0.0,2,template week 2026-07-20 (synthetic week — not real future weather)
+2028-07-03,22.56,40.9,0.0,6,template week 2026-07-27 (synthetic week — not real future weather)
+2028-07-10,23.41,30.6,0.0,4,template week 2026-08-03 (synthetic week — not real future weather)
+2028-07-17,20.56,16.1,0.0,4,template week 2026-08-10 (synthetic week — not real future weather)
+2028-07-24,20.39,24.9,0.0,3,template week 2026-08-17 (synthetic week — not real future weather)
+2028-07-31,19.41,19.4,0.0,4,template week 2026-08-24 (synthetic week — not real future weather)
+2028-08-07,19.26,21.7,0.0,2,template week 2026-08-31 (synthetic week — not real future weather)
+2028-08-14,18.21,24.2,0.0,3,template week 2026-09-07 (synthetic week — not real future weather)
+2028-08-21,15.16,0.6,0.0,0,template week 2026-09-14 (synthetic week — not real future weather)
+2028-08-28,14.01,0.6,0.0,0,template week 2026-09-21 (synthetic week — not real future weather)
+2028-09-04,14.1,23.6,0.0,4,template week 2026-09-28 (synthetic week — not real future weather)
+2028-09-11,10.46,13.1,0.0,3,template week 2026-10-05 (synthetic week — not real future weather)
+2028-09-18,8.43,53.8,0.0,4,template week 2026-10-12 (synthetic week — not real future weather)
+2028-09-25,8.23,0.0,0.0,0,template week 2026-10-19 (synthetic week — not real future weather)
+2028-10-02,6.9,2.1,0.0,1,template week 2026-10-26 (synthetic week — not real future weather)
+2028-10-09,11.63,8.6,0.0,3,template week 2026-11-02 (synthetic week — not real future weather)
+2028-10-16,4.5,7.6,0.3,3,template week 2026-11-09 (synthetic week — not real future weather)
+2028-10-23,7.33,0.0,0.0,0,template week 2026-11-16 (synthetic week — not real future weather)
+2028-10-30,2.1,28.2,0.0,2,template week 2026-11-23 (synthetic week — not real future weather)

@@ -20,6 +20,10 @@ OCR_DPI = 200
 OCR_CONFIG = "--psm 6"
 
 
+def _mon(name):
+    return MON.get(name.strip().title())
+
+
 def _normalize_ocr_text(text: str) -> str:
     text = text.replace("CA§", "CA$")
     text = re.sub(r"CA\$\s?(\d{1,3}) (\d{3}\.\d{2})", r"CA$\1,\2", text)
@@ -119,19 +123,26 @@ def ocr_statement(data: bytes, filename: str) -> dict:
     week_start = week_end = None
     if pm:
         sy, ey = int(pm[3]), int(pm[6])
-        s0 = _minutes(sy, MON[pm[1]], int(pm[2]))
-        e0 = _minutes(ey, MON[pm[4]], int(pm[5]))
-        from datetime import datetime as _dt, timezone as _tz
-        week_start = _dt.fromtimestamp(s0 * 60, tz=_tz.utc)
-        week_end = _dt.fromtimestamp(e0 * 60, tz=_tz.utc)
+        sm, em = _mon(pm[1]), _mon(pm[4])
+        if sm is None or em is None:
+            year_of = None
+        else:
+            s0 = _minutes(sy, sm, int(pm[2]))
+            e0 = _minutes(ey, em, int(pm[5]))
+            from datetime import datetime as _dt, timezone as _tz
+            week_start = _dt.fromtimestamp(s0 * 60, tz=_tz.utc)
+            week_end = _dt.fromtimestamp(e0 * 60, tz=_tz.utc)
 
-        def year_of(md: str) -> int:
-            mo, d = md.split(" ")
-            for y in (sy, ey):
-                t = _minutes(y, MON[mo], int(d))
-                if s0 - 1440 <= t <= e0 + 1440:
-                    return y
-            return ey
+            def year_of(md: str) -> int:
+                mo, d = md.split(" ")
+                mm = _mon(mo)
+                if mm is None:
+                    return ey
+                for y in (sy, ey):
+                    t = _minutes(y, mm, int(d))
+                    if s0 - 1440 <= t <= e0 + 1440:
+                        return y
+                return ey
     else:
         year_of = None
     for i, ln in enumerate(lines):
@@ -146,13 +157,17 @@ def ocr_statement(data: bytes, filename: str) -> dict:
         m2 = L2_RE.match(lines[i + 1] if i + 1 < len(lines) else "")
         if m2 and year_of is not None:
             mo, d = m.group(1).split(" ")
-            pr = _minutes(year_of(m.group(1)), MON[mo], int(d),
-                          _h24(m2.group(1), m2.group(3)), int(m2.group(2)))
-            if m2.group(4):
-                mo2, d2 = m2.group(4).split(" ")
-                ts = _minutes(year_of(m2.group(4)), MON[mo2], int(d2),
-                              _h24(m2.group(5), m2.group(7)),
-                              int(m2.group(6)))
+            mm = _mon(mo)
+            if mm is not None:
+                pr = _minutes(year_of(m.group(1)), mm, int(d),
+                              _h24(m2.group(1), m2.group(3)), int(m2.group(2)))
+                if m2.group(4):
+                    mo2, d2 = m2.group(4).split(" ")
+                    mm2 = _mon(mo2)
+                    if mm2 is not None:
+                        ts = _minutes(year_of(m2.group(4)), mm2, int(d2),
+                                      _h24(m2.group(5), m2.group(7)),
+                                      int(m2.group(6)))
         rows.append({"ev": ev, "earn": earn, "pr": pr, "ts": ts})
     check_sum = sum(r["earn"] for r in rows)
     try:

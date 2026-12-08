@@ -230,21 +230,29 @@ df["week_type"] = np.where(df["partial"], "Partial week", "Full week")
 fig = go.Figure()
 for label, color in (("Full week", "#1f77b4"), ("Partial week", "#ff7f0e")):
     sub = df[df["week_type"] == label]
-    fig.add_trace(go.Bar(
-        x=sub["week_start"], y=sub["earnings_cad"], name=label,
-        marker_color=color,
-        hovertemplate=(
-            "Week starting: %{x|%Y-%m-%d}<br>Earnings: CA$%{y:,.2f}"
-            "<br>Trips: %{customdata[0]}<br>Week ends: %{customdata[1]}"
-            "<extra></extra>"
-        ),
-        customdata=[[int(t), d.date().isoformat()]
-                    for t, d in zip(sub["trips"], sub["week_end"])],
-    ))
+    hover = (
+        "Week starting: %{x|%Y-%m-%d}<br>Earnings: CA$%{y:,.2f}"
+        "<br>Trips: %{customdata[0]}<br>Week ends: %{customdata[1]}"
+        "<extra></extra>"
+    )
+    custom = [[int(t), d.date().isoformat()]
+              for t, d in zip(sub["trips"], sub["week_end"])]
+    if label == "Full week":
+        fig.add_trace(go.Scatter(
+            x=sub["week_start"], y=sub["earnings_cad"], name=label,
+            mode="lines", line=dict(color=color, width=2),
+            hovertemplate=hover, customdata=custom,
+        ))
+    else:
+        fig.add_trace(go.Scatter(
+            x=sub["week_start"], y=sub["earnings_cad"], name=label,
+            mode="markers", marker=dict(color=color, size=10),
+            hovertemplate=hover, customdata=custom,
+        ))
 if len(full) >= 3:
     ma3 = full["earnings_cad"].rolling(3).mean()
     fig.add_trace(go.Scatter(
-        x=full["week_start"], y=ma3, mode="lines+markers",
+        x=full["week_start"], y=ma3, mode="lines",
         name="3-week moving average", line=dict(color="#2ca02c", width=2),
     ))
 if fc is not None:
@@ -257,7 +265,10 @@ if fc is not None:
         marker=dict(color="#d62728", size=13, symbol="star"),
     ))
 fig.update_layout(showlegend=True, xaxis_title="Week starting",
-                  yaxis_title="Earnings (CA$)", barmode="group")
+                  yaxis_title="Earnings (CA$)",
+                  legend=dict(orientation="h", y=-0.18, x=0.5, xanchor="center"),
+                  xaxis=dict(dtick="M1", tickformat="%b %Y"),
+                  height=450)
 st.plotly_chart(fig, width="stretch")
 
                                                                          
@@ -327,6 +338,8 @@ if daily:
         showlegend=True, xaxis_title="Date",
         yaxis=dict(title="Earnings (CA$)"),
         yaxis2=dict(title="Work hours", overlaying="y", side="right"),
+        legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center"),
+        height=450,
     )
     st.plotly_chart(dfig, width="stretch")
 else:

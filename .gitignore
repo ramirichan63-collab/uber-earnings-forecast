@@ -1,0 +1,14 @@
+# Private real data — never publish these.
+# The demo set in data/demo_statements/ is the only data that ships.
+data/statements_redacted/
+data/uber_weekly_statements.csv
+data/demo_statements.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit secrets (if ever added)
+.streamlit/secrets.toml
